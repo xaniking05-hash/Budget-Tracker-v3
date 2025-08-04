@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Money Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="navbar">
+    <button onclick="showTab('account')">ACCOUNT</button>
+    <button onclick="showTab('transaction')">TRANSACTION</button>
+    <button onclick="showTab('budgets')">BUDGETS</button>
+    <button onclick="showTab('summary')">SUMMARY</button>
+  </div>
+
+  <div class="container">
+    <div id="account" class="tab-content hidden">
+      <h2>Income Setup</h2>
+      <label>Monthly Income: $<input type="number" id="income-amount" /></label>
+      <label>Save %: <input type="number" id="percent-save" value="10" /></label>
+      <label>Spend %: <input type="number" id="percent-spend" value="70" /></label>
+      <label>Give %: <input type="number" id="percent-give" value="20" /></label>
+      <button onclick="calculateBudgets()">Calculate Budgets</button>
+      <div id="calculated-budgets"></div>
+    </div>
+
+    <div id="transaction" class="tab-content hidden">
+      <h2>Add Expense</h2>
+      <form id="expense-form">
+        <input type="text" id="desc" placeholder="Description" required />
+        <input type="number" id="amount" placeholder="Amount" required />
+        <select id="category" required>
+          <option value="Spending">Spending</option>
+          <option value="Saving">Saving</option>
+          <option value="Giving">Giving</option>
+        </select>
+        <button type="submit">Add Expense</button>
+      </form>
+    </div>
+
+    <div id="budgets" class="tab-content hidden">
+      <h2>Budgets Overview</h2>
+      <div id="calculated-budgets-copy"></div>
+    </div>
+
+    <div id="summary" class="tab-content hidden">
+      <h2>Summary</h2>
+      <ul id="expense-list"></ul>
+      <div id="totals"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
